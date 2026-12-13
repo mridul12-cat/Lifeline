@@ -1,0 +1,50 @@
+LIFELINE | QNX 8.0.0 x86_64 under QEMU 10.0.13 TCG | Linux x86_64 host
+Evidence assembled 2026-12-12T13:59:28.225276+00:00
+Source revision 8240c5f (native sources unchanged)
+QNX Software Center 2.0.4 reported Activated for QNX SDP 8.0 Education.
+Baseline com.qnx.qnx800/8.0.0.00141T202311271501L
+
+Selected CMake build output
+-- The CXX compiler identification is QCC 12.2.0
+/tmp/qlab/sdp/host/linux/x86_64/usr/bin/q++ -Vgcc_ntox86_64 -Wc,-isysroot,/tmp/qlab/sdp/target/qnx -x c++   -O3 -DNDEBUG -O3 -DNDEBUG -std=gnu++17 -Wp,-MD,CMakeFiles/lifeline.dir/native/main.cpp.o.d -Wp,-MT,CMakeFiles/lifeline.dir/native/main.cpp.o -Wp,-MF,CMakeFiles/lifeline.dir/native/main.cpp.o.d -o CMakeFiles/lifeline.dir/native/main.cpp.o -c /workspace/lifeline/native/main.cpp
+/tmp/qlab/sdp/host/linux/x86_64/usr/bin/q++ -Vgcc_ntox86_64 -Wc,-isysroot,/tmp/qlab/sdp/target/qnx  -O3 -DNDEBUG -O3 -DNDEBUG CMakeFiles/lifeline.dir/native/main.cpp.o -o lifeline
+[ 50%] Built target lifeline
+/tmp/qlab/sdp/host/linux/x86_64/usr/bin/q++ -Vgcc_ntox86_64 -Wc,-isysroot,/tmp/qlab/sdp/target/qnx -x c++   -O3 -DNDEBUG -O3 -DNDEBUG -std=gnu++17 -Wp,-MD,CMakeFiles/unit.dir/native/test.cpp.o.d -Wp,-MT,CMakeFiles/unit.dir/native/test.cpp.o -Wp,-MF,CMakeFiles/unit.dir/native/test.cpp.o.d -o CMakeFiles/unit.dir/native/test.cpp.o -c /workspace/lifeline/native/test.cpp
+/tmp/qlab/sdp/host/linux/x86_64/usr/bin/q++ -Vgcc_ntox86_64 -Wc,-isysroot,/tmp/qlab/sdp/target/qnx  -O3 -DNDEBUG -O3 -DNDEBUG CMakeFiles/unit.dir/native/test.cpp.o -o unit
+[100%] Built target unit
+build-qnx/lifeline: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=f6f042cc15ea84406ba1637761f793d9, with debug_info, not stripped
+SHA256 lifeline 7e936e52996a31e298837020292d7b73c3715791f12eb9a596a138414ed745b6
+SHA256 unit 873e15dd21f4040d6b7e75c76fefa27f944ae8c07417695c6709e98d766a618c
+
+mkqnximage --type=qemu --arch=x86_64 with SSH public key and pregenerated host keys
+Guest serial output
+---> Starting sshd
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+QNX_GUEST=lifeline-qnx ./scripts/qnx-check.sh (guest monotonic milliseconds)
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+QNX
+8.0.0
+Passed fault 1 1380 ms until ready
+Passed fault 2 1360 ms until ready
+Passed fault 3 1407 ms until ready
+Passed fault 4 1360 ms until ready
+Passed fault 5 1380 ms until ready
+Passed fault 6 1200 ms until ready
+Expired command stopped
+Guest script exit 0
+Independent /tmp/unit exit 0
+WebSocket /core backend QNX worker PIDs 958486 958487 958488 958489
+
+Separate tests/qnx-trace.mjs run. See qnx-navigation.json for frames and host commands.
+Guest monotonic timestamps in ms since supervisor startup
+injected 1141 (+0 ms)
+detected 1361 (+220 ms)
+stopped 1881 (+740 ms)
+restarted 2261 (+1120 ms)
+ready 2521 (+1380 ms)
+Navigation PID 901142 -> 905238
+Early resume sent after frame 1361. Lock persisted.
+Zero motion observed through frame 3681. Explicit resume sent after that frame.
+Lock cleared at frame 3701. Final observed speed 0.51 m/s.

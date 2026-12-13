@@ -1,0 +1,23 @@
+node_modules/
+build*/
+dist/
+test-results/
+playwright-report/
+*.log
+.env*
+*.local
+
+# Keep local QNX installations, images and identities outside releases
+.qnx/
+qnx800/
+qnxsdp*/
+qnx-setup*.run
+disk-qemu*
+*.qcow2
+*.vmdk
+*.ifs
+*.pem
+*.key
+ssh_host_*_key*
+id_ed25519*
+id_rsa*
