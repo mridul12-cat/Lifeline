@@ -1505,3 +1505,11 @@ input:focus-visible {
     padding: 5px;
   }
 }
+
+.loading p {
+  max-width: min(340px, 85vw);
+  text-align: center;
+  color: #99c8c5;
+  font-size: 13px;
+  line-height: 1.55;
+}

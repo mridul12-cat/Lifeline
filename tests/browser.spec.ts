@@ -10,7 +10,7 @@ test("drive, inject, confirm, inspect, compare and arrive", async ({
   const backend = process.env.QNX_GUEST ? "QNX" : "Portable";
   await page.goto("/");
   await expect(page.locator(".loading")).toHaveCount(0, { timeout: 30000 });
-  await expect(page.getByText(backend + " sim")).toBeVisible();
+  await expect(page.getByText(process.env.HOSTED_TEST ? "Portable Simulation" : backend + " sim")).toBeVisible();
   await click("Watch QNX replay");
   await expect(page.getByText("QNX recording")).toBeVisible();
   await click("Chair stops");
@@ -22,7 +22,7 @@ test("drive, inject, confirm, inspect, compare and arrive", async ({
   await click("Resume confirmed");
   await expect(page.locator(".telemetry")).toContainText("Enabled");
   await click("The Journey");
-  await expect(page.getByText(backend + " sim")).toBeVisible();
+  await expect(page.getByText(process.env.HOSTED_TEST ? "Portable Simulation" : backend + " sim")).toBeVisible();
   await page.keyboard.down("w");
   await click("Failure Lab");
   await expect(page.locator(".speed strong")).toHaveText("2.0");
@@ -115,4 +115,27 @@ test("replay a live frozen sensor incident without releasing the lock", async ({
   await expect(page.getByText("Confirm resume")).toBeVisible();
   await page.getByText("Confirm resume").click();
   await expect(page.getByText("All systems online")).toBeVisible();
+});
+
+test("hosted reconnect starts at rest without carrying held keys", async ({ page }) => {
+  test.skip(!process.env.HOSTED_TEST, "Production server only");
+  await page.addInitScript(() => {
+    const NativeSocket = window.WebSocket;
+    window.WebSocket = class extends NativeSocket {
+      constructor(url: string | URL, protocols?: string | string[]) {
+        super(url, protocols);
+        Object.assign(window, { disconnectCore: () => this.close(4000) });
+      }
+    };
+  });
+  await page.goto("/");
+  await expect(page.getByText("Portable Simulation", { exact: true })).toBeVisible();
+  await expect(page.locator(".loading")).toHaveCount(0);
+  await page.keyboard.down("w");
+  await expect(page.locator(".speed strong")).toHaveText("2.0");
+  await page.evaluate(() => (window as any).disconnectCore());
+  await page.getByRole("button", { name: /Reconnect with a new session/ }).click();
+  await expect(page.getByText("All systems online")).toBeVisible();
+  await expect(page.locator(".speed strong")).toHaveText("0.0");
+  await page.keyboard.up("w");
 });

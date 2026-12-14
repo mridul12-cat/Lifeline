@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: lifeline-simulator
+    runtime: docker
+    plan: free
+    branch: deploy/render-free
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz

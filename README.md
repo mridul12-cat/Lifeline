@@ -1,6 +1,8 @@
 # LIFELINE
 **Every Millisecond Matters.**
 
+**[Deploy the portable simulator on Render Free](docs/RENDER.md)** · This branch hosts Linux simulations and replays recorded QNX telemetry.
+
 ![Maya facing the garden signs in a sunlit hospital corridor](docs/assets/journey.jpg)
 
 Maya is on her way to meet her younger sister in the hospital garden. Halfway down the corridor, navigation crashes. The software can restart a process. **Who gets to decide when the chair moves again?**

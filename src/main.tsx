@@ -38,6 +38,7 @@ const hints = [
   "Occupy one worker for 350 ms.",
   "Send contradictory drive requests.",
 ];
+const hosted = import.meta.env.VITE_HOSTED === "true";
 const url =
   (location.protocol === "https:" ? "wss://" : "ws://") +
   location.host +
@@ -97,6 +98,7 @@ function save(frames: Frame[], guest = false) {
 }
 function App() {
   const [loading, load] = useState("Preparing the hospital…");
+  const [reason, setReason] = useState("Core disconnected");
   const [trialError, setTrialError] = useState(false);
   const replayFrom = useRef<number | null>(null);
   const [demo, setDemo] = useState(0);
@@ -162,7 +164,12 @@ function App() {
       if (log.length > 15000) log.splice(0, 500);
       setLive(f);
     };
-    socket.onclose = () => setOffline(true);
+    socket.onclose = ({ code }) => {
+      keys.clear();
+      setReason(code === 1013 ? "Simulator full · Try again shortly" :
+        code === 1000 && hosted ? "Session ended" : "Core disconnected");
+      setOffline(true);
+    };
     return () => socket.close();
   }, []);
   useEffect(() => {
@@ -372,7 +379,7 @@ function App() {
               : offline
                 ? "Offline"
                 : live
-                  ? live.backend + " sim"
+                  ? hosted ? "Portable Simulation" : live.backend + " sim"
                   : "Connecting"}
           </span>
           <button
@@ -398,12 +405,13 @@ function App() {
       </header>
       <section className={"stage mode" + mode}>
         <canvas ref={canvas} />
-        {loading && (
+        {(loading || (hosted && !live && !offline && !guest)) && (
           <div className="loading">
             <Activity />
             <strong>LIFELINE</strong>
             <small>EVERY MILLISECOND MATTERS</small>
-            <span>{loading}</span>
+            <span>{loading || "Connecting to your private simulator…"}</span>
+            {hosted && <p>Portable Simulation · Free hosting can take a minute to wake after inactivity.</p>}
           </div>
         )}
         <div className="veil" />
@@ -909,7 +917,7 @@ function App() {
         )}
         {offline && !guest && (
           <button className="alert panel" onClick={() => location.reload()}>
-            Core disconnected · Reconnect
+            {reason} · Reconnect{hosted && " with a new session"}
           </button>
         )}
       </section>
